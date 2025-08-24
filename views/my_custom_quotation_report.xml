@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="report_product">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="o">
+        <div class="page" style="padding-bottom: 100px; page-break-inside: auto;">
+          <div style="position: fixed;top: 35%;left: 10%;width: 100%;text-align: center;z-index: -1;font-size: 250px;color: rgba(0, 0, 0, 0.05);opacity: 0.05; transform: rotate(-45deg);-webkit-transform: rotate(-45deg);">M-KART</div>
+          <div style="position: relative; width: 41%; background-color: #d3d3d3; color: white; padding: 0 20px; height: 100px; line-height: 100px;">
+            <h2 style="margin:0; font-size:40px;">QUOTATION</h2>
+            <div style="position: absolute;top: 0;right: -100px;width: 0;height: 0;border-bottom: 100px solid #d3d3d3;border-right: 100px solid transparent;"></div>
+          </div>
+          <div style="position: relative; width: 40%; background-color: orange; color: black; font-size: 18px; padding: 20px; height: 140px; overflow: hidden;">
+            <p style="margin:0;"><strong>Quotation to:</strong></p>
+            <p style="margin:0;"><strong><span t-field="o.partner_id.name"/></strong></p>
+            <p style="margin:0;"><span t-field="o.partner_id.street"/></p>
+            <p style="margin:0;">
+              <span t-field="o.partner_id.city"/> <span t-field="o.partner_id.zip"/>
+            </p>
+            <p style="margin:0;"><span t-field="o.partner_id.country_id.name"/></p>
+            <p style="margin:0;"><span t-field="o.partner_id.phone"/></p>
+              <div style="position: absolute; top: 0;right: -1px;width: 0;height: 0;border-bottom: 200px solid white;border-left: 91px solid transparent; "></div>
+          </div>
+          <div style=" position: absolute; top: 0; text-align: right; width: 250px;right: 0;">
+              <div>
+                <img t-att-src="'data:image/jpeg;base64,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'" alt="logo" height="250" width="250"/>
+              </div>
+              <div style="position: relative; right: 40px;top: -20px; ">
+                <p><strong>Date:</strong> <span t-field="o.date_order"/></p>
+                <p><strong>Validity:</strong> <span t-field="o.validity_date"/></p>
+                <p><strong>Quotation No:</strong> <span t-field="o.name"/></p>
+              </div>
+          </div>
+          <div>
+            <br></br>
+            <br></br>
+            <br></br>
+            <br></br>
+            <hr/>
+              <table class="table table-sm " style="width:100%;" >
+                <thead>
+                  <tr>
+                    <th style="position:absolute;left:2px;font-size:20px">Product Description</th>
+                    <th style="width:20%; padding:6px; font-size:20px;text-align:center">Quantity</th>
+                    <th style="width:20%; padding:6px; font-size:20px;text-align:right">Unit Price</th>
+                    <th style="width:20%; padding:6px; font-size:20px;text-align:right">Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <t t-foreach="o.order_line" t-as="line">
+                    <tr>
+                      <td >
+                        <span t-field="line.product_id.display_name"/><br/>
+                        <small t-field="line.name"/>
+                      </td>
+                      <td style="width:20%; padding:20px; margin-left:50px text-align:center">
+                        <span t-field="line.product_uom_qty"/>
+                      </td>
+                      <td style="width:20%; padding:20px; margin-left:50px;text-align:right">
+                        <span t-field="line.price_unit"/>
+                      </td>
+                      <td style="width:20%; padding:20px; margin-right:50px;text-align:right">
+                        <span t-field="line.price_subtotal"/>
+                      </td>
+                    </tr>
+                        <tr>
+                        <td colspan="4">
+                            <hr/>
+                        </td>
+                    </tr>
+                  </t>
+                  <br></br>
+                </tbody>
+              </table>
+            </div>
+            <br/>
+        <div style="text-align: left;width: 250px;color: #d3d3d3;font-size: 30px;white-space: nowrap;padding: 5px 0 0 0;margin: 0;line-height: 1.2;page-break-inside: avoid;">
+          Thank you for your business
+        </div>
+        <div style="width: 100%; page-break-inside: avoid;">
+          <div style="width: 250px;margin-left: auto;text-align: right;font-size: 20px;">
+            <p style="margin-bottom: 2px;"><strong>Subtotal:</strong> <span t-esc="o.amount_untaxed"/></p>
+            <p style="margin-bottom: 2px;"><strong>Tax:</strong> <span t-esc="o.amount_tax"/></p>
+            <div style="border-top: 1px solid #ccc; margin-top: 2px;">
+              <p style="margin-bottom: 2px;"><strong>Total:</strong> <span t-esc="o.amount_total"/></p>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top: 5px;font-size: 20px;line-height: 1.4;page-break-inside: avoid;">
+          <h1>Payment Info:</h1>
+          <p style="margin: 0;"><strong>Account No:</strong> 03220200002128</p>
+          <p style="margin: 0;"><strong>Ac Name:</strong> YourCompany</p>
+          <p style="margin: 0;"><strong>Bank Name:</strong> Bank of Baroda</p>
+          <p style="margin: 0;"><strong>Bank Details:</strong> NEFT/RTGS BARBOBHADRA</p>
+        </div>
+        <div class="order-1 order-lg-0 mt-4">
+          <h1><strong>Terms and Conditions</strong></h1>
+           <p><span t-esc="o.note"/></p>
+             </div>  
+            </div>
+<div style="position: fixed; bottom: 0; left: 0; right: 0; font-family: sans-serif; font-size: 14px; z-index: 1;">
+<div style="height: 2px; background-color: #999;margin-bottom: 6px;"></div>
+  <div style="display: table; width: 100%; table-layout: fixed;">
+    
+    
+    <div style="display: table-cell; position: relative; background-color: #d3d3d3; height: 30px; padding-left: 20px; vertical-align: middle; width: 45%;">
+      +1 (650) 555-0111 , info@yourcompany.com
+      <!-- <div style="position: absolute; top: 0; right: -40px; width: 0; height: 0; border-top: 50px solid #d3d3d3; border-right: 40px solid transparent;"></div> -->
+    </div>
+
+   
+    <div style="display: table-cell; position: relative; background-color: orange; height: 50px; vertical-align: middle; width: 55%; text-align: center;">
+      <!-- <div style="position: absolute; top: -10px; left: -40px; width: 0; height: 0; border-bottom: 80px solid orange; border-left: 40px solid transparent;"></div> -->
+      <span style="position: relative; z-index: 10;">http://www.example.com</span>
+    </div>
+
+  </div>
+</div>
+      </t>
+    </t>
+  </template>
+</odoo>
+       

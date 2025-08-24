@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_student_details,student.details,model_student_details,,1,1,1,1
+
+
+access_student_courses,student.courses,model_student_courses,,1,1,1,1
+
+access_student.management.wizard,student.management.wizard,model_student_management_wizard,,1,1,1,1
+
+access_patients_details,patients.details,model_patients_details,,1,1,1,1
+

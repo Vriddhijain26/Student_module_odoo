@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mail_scheduler_action" model="ir.cron">
+            <field name="name">Mail: Email Student</field>
+            <field name="model_id" ref="model_student_details"/>
+            <field name="state">code</field>
+            <field name="code">model.student_email()</field>
+            <field name="interval_number">50</field>
+            <field name="interval_type">Days</field>
+             <field name="user_id" ref="base.user_admin"/>
+    </record>
+
+    <record id="mail_template_student_details" model="mail.template">
+        <field name="name">Student Email Template</field>
+        <field name="model_id" ref="model_student_details"/>
+        <field name="email_from">{{ user.email_formatted }}</field>
+        <field name="email_to">{{ object.email }}</field>
+        <field name="subject">Your Student Details {{ object.name }}</field>
+        <field name="body_html" type="html">
+        <p>Hello </p>
+        <p>Happy birthday to you !!!!</p>
+        </field>
+        <field name="report_template_ids" eval="[(4, ref('student_module.action_my_pdf_report'))]"/>   
+    </record>
+
+   <template id="report_my_report_template">
+       <t t-call="web.html_container">
+           <t t-call="web.external_layout">
+               <div class="page">
+                   <h1>Student Report</h1>
+                   <h2>Happiest Birthday to you !!!!</h2>
+                <t t-foreach="docs" t-as="o">
+                    <p style="font-size:30px"><strong>Name:</strong><t t-esc="o.name"/></p>
+                    <p style="font-size:30px"><strong>Branch:</strong><t t-esc="o.branch"/></p>
+                    <p style="font-size:30px"><strong>Year:</strong><t t-esc="o.year"/></p>
+                </t>
+               </div>
+           </t>
+       </t>
+   </template>
+    <record id="action_my_pdf_report" model="ir.actions.report">
+            <field name="name">My pdf Report</field>
+            <field name="model">student.details</field> 
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">student_module.report_my_report_template</field>
+            <field name="report_file">student_module.report_my_report_template</field>
+            <field name="print_report_name">'Student Report - %s' % (object.name)</field>
+    </record>
+</odoo>

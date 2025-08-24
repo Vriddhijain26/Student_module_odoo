@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<record id="view_student_management_wizard_form" model="ir.ui.view">
+        <field name="name">student.management.wizard.form</field>
+        <field name="model">student.management.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="student_id" required="1"/>
+                    <field name="new_branch" />
+                    <field name="new_year"/>
+                    <field name="hobby"/>
+                </group>
+                <footer>
+                    <button string="Update" type="object" name="action_update_student"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+</record>
+
+<record id="action_student_management_wizard" model="ir.actions.act_window">
+        <field name="name">Student Management Wizard</field>
+        <field name="res_model">student.management.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+</record>
+
+    <menuitem id="menu_student_management_wizard" name="Manage Student" parent="menu_student_root" action="action_student_management_wizard" sequence="10"/>
+</odoo>

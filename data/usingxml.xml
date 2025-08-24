@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>  
+<record id="using_xml" model="student.details">
+    <field name="student_id">1</field>
+   <field name="name">vriddhi</field>
+   <field name="email">vridjkl;kdhi</field>
+   <field name="branch">vriddh</field>
+   <field name="year">vr</field>
+   <field name="phone_no">168</field>
+
+</record>
+</odoo>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="patient_page_template" name="Patient Page">
+    <t t-call="website.layout">
+            <div class="container mt-5">
+                <h2>Patient Registration Form</h2>
+                <form action="/patient/submit" method="post" id="patient-form">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" name="patient_name" required="1" class="form-control"/>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="patient_email" class="form-control"/>
+                </div>
+                <div class="form-group">
+                    <label>Phone No</label>
+                    <input type="number" name="patient_phone"  required="1" class="form-control"/>
+                </div>
+                <div class="form-group">
+                  <label for="gender">Gender</label>
+                  <select class="form-control" id="gender" required="1" name="patient_gender">
+                    <option value="option1">Male</option>
+                    <option value="option2">Female</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" name="patient_age"  required="1" class="form-control"/>
+                </div>
+                <div class="form-group">
+                    <label>DOB</label>
+                    <input type="date" name="patient_dob"  required="1" class="form-control"/>
+                </div>
+                <div class="form-group">
+                    <label>Company</label>
+                    <input type="text" name="company" required="1" class="form-control"/>
+                </div>
+                <button type="submit" class="btn btn-primary mt-3">Submit</button>
+                </form>
+            </div>
+           <div id="thank-you-modal" class="modal" style="display:none; position:fixed; top:30%; left:30%; background:#fff; padding:20px; border-radius:8px; box-shadow:0 0 10px #000;">
+        <p id="thank-you-msg"></p>
+        <button class="btn btn-secondary" onclick="document.getElementById('thank-you-modal').style.display='none'">Close</button>
+      </div>
+
+  </t>
+    </template>
+</odoo>
+ 
+   <!-- <template id="thank_you_template_patient" name="Thank You">
+    <t t-call="website.layout">
+      <div class="container mt-5">
+        <h2>Thank You!</h2>
+        <p>Your details have been submitted successfully.</p>
+      </div>
+    </t>
+  </template> -->
+
+  <!-- t-att-data-user='json.dumps(request.env.user.read(["name", "email", "phone", "company_id"])[0])' -->

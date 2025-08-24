@@ -1,0 +1,31 @@
+{
+    'name': 'Custom Student',
+    'version': '18.0.0.1',
+    'depends': ['base','sale','mail','website'],
+    'summary': 'Student view',
+    'author': 'vriddhi',
+    'data': [
+        'data/student.details.csv',
+        'security/groups.xml',
+        # 'data/usingxml.xml',
+        'data/working_with_externalid.xml',
+        'views/student_views.xml',
+        'views/student_management_wizard_views.xml',
+        'views/my_custom_quotation_report.xml',  
+        'views/custom_report_views.xml',
+        'views/scheduled_action_mail.xml',
+        'views/custom_page_website.xml',
+        'views/student_menu_website.xml',
+        'views/patients_details_view.xml',
+        'views/patients_menu_website.xml',
+        'views/patient_page_website.xml',
+        'security/ir.model.access.csv',
+    ],
+    'assets': {
+        'web.assets_frontend': [
+            'student_module/static/src/js/patient_form.js',
+        ],
+    },
+    'installable': True,
+    'application': True,
+}

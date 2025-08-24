@@ -1,0 +1,42 @@
+<odoo>
+    <record id="sale_order_inherit" model="ir.ui.view">
+        <field name="name">sale.order.custom</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="sale_report" type="object" string="Sale Report"/>
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="paperformat_student" model="report.paperformat">
+            <field name="name">Custom Paper</field>
+            <field name="default" eval="True" />
+            <field name="format">custom</field>
+            <field name="page_height">297</field>
+            <field name="page_width">210</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">10.00</field>
+            <field name="margin_bottom">10.00</field>
+            <field name="margin_left">7.0</field>
+            <field name="margin_right">7.0</field>
+            <field name="header_line" eval="False" />
+            <field name="header_spacing">35</field>
+            <field name="dpi">125</field>
+    </record>
+
+
+    <record id="action_my_custom_quotation_report" model="ir.actions.report">
+            <field name="name">My Custom Quotation Report</field>
+            <field name="model">sale.order</field> 
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">student_module.report_product</field>
+            <field name="report_file">student_module.report_product</field>
+            <field name="print_report_name">'Student Report - %s' % (object.name)</field>
+            <field name="binding_model_id" ref="model_sale_order"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="student_module.paperformat_student"/>
+        </record>
+</odoo>
